@@ -1,25 +1,9 @@
 const express = require("express");
 const Cart = require("../models/Cart");
 const Product = require("../models/Product");
-const { ensureValidObjectId } = require("../utils/validation");
+const { ensureValidObjectId, parsePositiveQuantity } = require("../utils/validation");
 
 const router = express.Router();
-
-/**
- * Parses and validates that quantity is an integer strictly greater than zero.
- */
-function parsePositiveQuantity(rawQuantity, res) {
-    if (rawQuantity === undefined || rawQuantity === null || rawQuantity === "") {
-        res.status(400).json({ message: "quantity is required" });
-        return null;
-    }
-    const qty = Number(rawQuantity);
-    if (!Number.isInteger(qty) || qty <= 0) {
-        res.status(400).json({ message: "Quantity must be an integer greater than zero" });
-        return null;
-    }
-    return qty;
-}
 
 /**
  * Verifies the product exists and has enough stock for the requested quantity.

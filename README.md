@@ -52,3 +52,22 @@ Backend REST API built with **Node.js**, **Express.js**, and **MongoDB** (Mongoo
 | `GET` | `/api/cart/:userName` | Retrieve cart items of a user |
 | `PUT` | `/api/cart/:id` | Update product quantity |
 | `DELETE` | `/api/cart/:id` | Remove an item from cart |
+
+## Module 3: Order Management
+
+### Order Schema
+| Attribute | Data Type |
+|---|---|
+| `userName` | String |
+| `products` | Array of product details |
+| `totalAmount` | Number |
+| `orderStatus` | String (`Placed`, `Shipped`, `Delivered`) |
+| `orderDate` | Date |
+
+### API Endpoints
+| Method | Endpoint | Functionality |
+|---|---|---|
+| `POST` | `/api/orders` | Place a new order |
+| `GET` | `/api/orders` | Retrieve all orders |
+| `GET` | `/api/orders/:id` | Retrieve order by ID |
+| `PUT` | `/api/orders/:id/status` | Update order status (`Shipped` or `Delivered`) |
