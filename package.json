@@ -1,7 +1,7 @@
 {
   "name": "ecommerce",
   "version": "1.0.0",
-  "description": "Backend REST API for E-Commerce Management System (Module 1: Product Management)",
+  "description": "Backend REST API for E-Commerce Management System (Product & Shopping Cart Management)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

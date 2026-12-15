@@ -34,3 +34,21 @@ Backend REST API built with **Node.js**, **Express.js**, and **MongoDB** (Mongoo
 | `GET` | `/api/products/:id` | Retrieve product by ID |
 | `PUT` | `/api/products/:id` | Update product by ID |
 | `DELETE` | `/api/products/:id` | Delete product by ID |
+
+## Module 2: Shopping Cart Management
+
+### Cart Schema
+| Attribute | Data Type |
+|---|---|
+| `userName` | String |
+| `productId` | ObjectId (ref: `Product`) |
+| `quantity` | Number |
+| `addedAt` | Date |
+
+### API Endpoints
+| Method | Endpoint | Functionality |
+|---|---|---|
+| `POST` | `/api/cart` | Add a product to cart |
+| `GET` | `/api/cart/:userName` | Retrieve cart items of a user |
+| `PUT` | `/api/cart/:id` | Update product quantity |
+| `DELETE` | `/api/cart/:id` | Remove an item from cart |

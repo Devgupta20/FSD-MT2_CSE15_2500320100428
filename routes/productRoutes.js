@@ -1,19 +1,8 @@
 const express = require("express");
-const mongoose = require("mongoose");
 const Product = require("../models/Product");
+const { ensureValidObjectId } = require("../utils/validation");
 
 const router = express.Router();
-
-/**
- * Ensures the route :id param is a valid MongoDB ObjectId before querying.
- */
-function ensureValidId(id, res) {
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-        res.status(400).json({ message: "Invalid product ID" });
-        return false;
-    }
-    return true;
-}
 
 // POST /api/products - Add a new product
 router.post("/", async (req, res) => {
@@ -37,7 +26,7 @@ router.get("/", async (req, res) => {
 
 // GET /api/products/:id - Retrieve product by ID
 router.get("/:id", async (req, res) => {
-    if (!ensureValidId(req.params.id, res)) return;
+    if (!ensureValidObjectId(req.params.id, res, "product ID")) return;
 
     try {
         const product = await Product.findById(req.params.id);
@@ -52,7 +41,7 @@ router.get("/:id", async (req, res) => {
 
 // PUT /api/products/:id - Update product by ID
 router.put("/:id", async (req, res) => {
-    if (!ensureValidId(req.params.id, res)) return;
+    if (!ensureValidObjectId(req.params.id, res, "product ID")) return;
 
     try {
         const product = await Product.findByIdAndUpdate(
@@ -71,7 +60,7 @@ router.put("/:id", async (req, res) => {
 
 // DELETE /api/products/:id - Delete product by ID
 router.delete("/:id", async (req, res) => {
-    if (!ensureValidId(req.params.id, res)) return;
+    if (!ensureValidObjectId(req.params.id, res, "product ID")) return;
 
     try {
         const product = await Product.findByIdAndDelete(req.params.id);
