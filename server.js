@@ -7,6 +7,7 @@ const cors = require("cors");
 const productRoutes = require("./routes/productRoutes");
 const cartRoutes = require("./routes/cartRoutes");
 const orderRoutes = require("./routes/orderRoutes");
+const { notFoundHandler, errorHandler } = require("./middleware/errorHandler");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -15,16 +16,15 @@ app.use(express.json());
 app.use(cors());
 
 app.get("/", (req, res) => {
-    res.json({ message: "E-Commerce Management System API is running" });
+    res.status(200).json({ message: "E-Commerce Management System API is running" });
 });
 
 app.use("/api/products", productRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
 
-app.use((req, res) => {
-    res.status(404).json({ message: "Route not found" });
-});
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 if (!process.env.MONGO_URI) {
     console.error("MONGO_URI is not defined in environment variables");
